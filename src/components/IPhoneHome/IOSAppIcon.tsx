@@ -18,6 +18,10 @@ function isBrandAppIcon(src?: string): boolean {
   return Boolean(src?.includes("/app-icons/"));
 }
 
+function isRasterAppIcon(src?: string): boolean {
+  return Boolean(src?.match(/\.(jpe?g|webp|png)(\?|$)/i));
+}
+
 function wordmarkSizeClass(text: string): string {
   const len = text.trim().length;
   if (len <= 5) return "ios-icon__wordmark--s";
@@ -28,6 +32,7 @@ function wordmarkSizeClass(text: string): string {
 
 const IOSAppIcon: React.FC<Props> = ({ app, size = "md", badge }) => {
   const brandIcon = isBrandAppIcon(app.iconImage);
+  const rasterIcon = isRasterAppIcon(app.iconImage);
   const bg =
     app.iconBackground ?? app.iconBg ?? "linear-gradient(145deg, #3a3a3c, #1c1c1e)";
 
@@ -37,7 +42,9 @@ const IOSAppIcon: React.FC<Props> = ({ app, size = "md", badge }) => {
     <span
       className={`ios-icon ios-icon--${size}${
         brandIcon ? " ios-icon--brand" : ""
-      }${wordmark && !app.iconImage ? " ios-icon--wordmark" : ""}`}
+      }${rasterIcon ? " ios-icon--brand-raster" : ""}${
+        wordmark && !app.iconImage ? " ios-icon--wordmark" : ""
+      }`}
       style={{ background: brandIcon ? "transparent" : bg }}
     >
       {app.iconImage ? (

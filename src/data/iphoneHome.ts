@@ -80,19 +80,22 @@ const webProjects = projects.filter(
 
 const projectIconMeta: Record<
   string,
-  { iconBackground: string; iconBg: string }
+  { iconBackground: string; iconBg: string; iconImage?: string }
 > = {
   "deep-link-doctor": {
     iconBackground: "linear-gradient(145deg, #4338ca 0%, #7c3aed 48%, #c026d3 100%)",
     iconBg: "#5b21b6",
+    iconImage: appIconPath("linkdoctor.jpg"),
   },
   "animate-spotlight-showcase": {
     iconBackground: "linear-gradient(160deg, #1e3a5f 0%, #3d2914 55%, #d4a574 100%)",
     iconBg: "#1e3a5f",
+    iconImage: appIconPath("motionspot.jpg"),
   },
   "transition-trail-explorer": {
     iconBackground: "linear-gradient(145deg, #0f766e 0%, #134e4a 50%, #22d3ee 100%)",
     iconBg: "#0f766e",
+    iconImage: appIconPath("statelab.jpg"),
   },
   moviebuzz: {
     iconBackground: "linear-gradient(145deg, #0f0f0f 0%, #7f1d1d 100%)",
@@ -127,6 +130,7 @@ function projectApp(
     iconBg: meta?.iconBg ?? "#1c1c1e",
     iconFg: p.id === "sudoku" ? "#1c1c1e" : "#f5f5f7",
     iconBackground: meta?.iconBackground,
+    iconImage: meta?.iconImage,
     iconWordmark: projectWordmarks[p.id] ?? formatAppLabel(p.title.split(/\s/)[0]),
     overview: p.description,
     destination: { type: "project", projectId: p.id },
@@ -238,9 +242,10 @@ export const experienceHubApp: PhoneApp = {
   name: "Experience",
   label: "Experience",
   glyph: "EX",
-  iconBg: "#152331",
+  iconBg: "#1f30a0",
   iconFg: "#ffffff",
-  iconBackground: "linear-gradient(160deg, #000000 0%, #152331 100%)",
+  iconBackground: "linear-gradient(145deg, #914bfa 0%, #1f30a0 100%)",
+  iconImage: `${appIconPath("experience.jpg")}?v=2`,
   iconWordmark: "Experience",
   overview: "Swipe through roles, timelines, and highlights—tap Know more for the full story.",
   destination: { type: "experience-hub" },

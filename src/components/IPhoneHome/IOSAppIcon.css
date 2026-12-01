@@ -45,6 +45,15 @@
   filter: none;
 }
 
+/* Raster app art often has outer matte — zoom to fill the squircle */
+.ios-icon--brand-raster .ios-icon__photo {
+  transform: scale(1.18);
+}
+
+.ios-icon--brand-raster.ios-icon--dock .ios-icon__photo {
+  transform: scale(1.16);
+}
+
 .ios-icon:has(.ios-icon__photo):not(.ios-icon--brand)::after {
   content: "";
   position: absolute;
