@@ -126,9 +126,9 @@ function projectApp(
   return {
     id: p.id,
     name: p.title,
-    label: formatAppLabel(
-      p.title.split(/[\s-]/).slice(0, 2).join(" ")
-    ),
+    label:
+      projectWordmarks[p.id] ??
+      formatAppLabel(p.title.split(/[\s-]/).slice(0, 2).join(" ")),
     glyph: glyph ?? p.title.slice(0, 2).toUpperCase(),
     iconBg: meta?.iconBg ?? "#1c1c1e",
     iconFg: p.id === "sudoku" ? "#1c1c1e" : "#f5f5f7",

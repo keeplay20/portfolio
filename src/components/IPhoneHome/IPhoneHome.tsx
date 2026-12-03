@@ -102,10 +102,12 @@ function AppIcon({
   app,
   onSelect,
   size = "md",
+  showLabel = false,
 }: {
   app: PhoneApp;
   onSelect: (app: PhoneApp) => void;
   size?: "sm" | "md" | "dock";
+  showLabel?: boolean;
 }) {
   const { play } = usePhoneShellAudio();
 
@@ -113,7 +115,7 @@ function AppIcon({
     <button
       type="button"
       className={`iphone-app ${size !== "md" ? `iphone-app--${size}` : ""}${
-        size !== "dock" ? " iphone-app--no-label" : ""
+        !showLabel && size !== "dock" ? " iphone-app--no-label" : ""
       }`}
       aria-label={app.name}
       onClick={() => {
@@ -124,6 +126,9 @@ function AppIcon({
       <span className="iphone-app__icon">
         <IOSAppIcon app={app} size={size === "dock" ? "dock" : "md"} />
       </span>
+      {showLabel ? (
+        <span className="iphone-app__label">{app.label}</span>
+      ) : null}
     </button>
   );
 }
@@ -332,6 +337,7 @@ const IPhoneHomeShell: React.FC = () => {
                                   <AppIcon
                                     key={app.id}
                                     app={app}
+                                    showLabel
                                     onSelect={launchAppInPhone}
                                   />
                                 ))}

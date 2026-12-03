@@ -40,6 +40,24 @@ export function useIphoneStageScale(
       const isMobile = vw <= MOBILE_MAX_WIDTH;
       root.classList.toggle("iphone-home--mobile", isMobile);
 
+      if (isMobile) {
+        root.style.setProperty("--iphone-scale", "1");
+        root.classList.remove("iphone-home--page-overflow");
+
+        const screenScroll = root.querySelector<HTMLElement>(
+          ".iphone-screen__scroll"
+        );
+        if (screenScroll) {
+          const canScroll =
+            screenScroll.scrollHeight > screenScroll.clientHeight + 2;
+          screenScroll.classList.toggle(
+            "iphone-screen__scroll--overflow",
+            canScroll
+          );
+        }
+        return;
+      }
+
       const styles = getComputedStyle(root);
       const padTop = parseFloat(styles.paddingTop) || 0;
       const padBottom = parseFloat(styles.paddingBottom) || 0;
