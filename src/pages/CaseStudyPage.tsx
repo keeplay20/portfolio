@@ -1,10 +1,11 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 import { getProjectById } from "../data/portfolio";
 import NotFoundPage from "./NotFoundPage";
+import { useDocumentMeta } from "../seo/useDocumentMeta";
 import "./CaseStudyPage.css";
 
 const CaseStudyPage: React.FC = () => {
@@ -12,14 +13,15 @@ const CaseStudyPage: React.FC = () => {
   const project = projectId ? getProjectById(projectId) : undefined;
   const reduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    if (project) {
-      document.title = `${project.title} — Case Study | Mandar Vyas`;
-    }
-    return () => {
-      document.title = "Mandar Vyas — Interfaces in Motion";
-    };
-  }, [project]);
+  useDocumentMeta(
+    project
+      ? {
+          title: `${project.title} — Case Study | Mandar Vyas`,
+          description: (project.tagline ?? project.description).slice(0, 155),
+          path: `/work/${project.id}`,
+        }
+      : { title: "Not found | Mandar Vyas", noIndex: true }
+  );
 
   if (!project) {
     return <NotFoundPage />;

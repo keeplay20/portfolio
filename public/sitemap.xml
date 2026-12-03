@@ -2,26 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mandarvyas.vercel.app/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://mandarvyas.vercel.app/404</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://mandarvyas.vercel.app/work</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://mandarvyas.vercel.app/simple</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://mandarvyas.vercel.app/work/deep-link-doctor</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://mandarvyas.vercel.app/work/animate-spotlight-showcase</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://mandarvyas.vercel.app/work/transition-trail-explorer</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
-    <loc>https://mandarvyas.vercel.app/work/moviebuzz</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://mandarvyas.vercel.app/projects/linkdoctor</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
-    <loc>https://mandarvyas.vercel.app/work/sudoku</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://mandarvyas.vercel.app/projects/motionspot</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
-  </urlset>
+  <url>
+    <loc>https://mandarvyas.vercel.app/projects/statelab</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+</urlset>

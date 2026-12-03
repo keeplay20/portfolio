@@ -1,20 +1,20 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
+import { useDocumentMeta } from "../seo/useDocumentMeta";
 import "./NotFoundPage.css";
 
 const NotFoundPage: React.FC = () => {
   const location = useLocation();
   const reduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    document.title = "Page not found | Mandar Vyas";
-    return () => {
-      document.title = "Mandar Vyas — Interfaces in Motion";
-    };
-  }, []);
+  useDocumentMeta({
+    title: "Page not found | Mandar Vyas",
+    path: location.pathname,
+    noIndex: true,
+  });
 
   return (
     <div className="not-found">

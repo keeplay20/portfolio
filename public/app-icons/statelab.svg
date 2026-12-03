@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="StateLab">
+  <defs>
+    <linearGradient id="sl-bg" x1="10" y1="12" x2="62" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1f3d38"/>
+      <stop offset="100%" stop-color="#0f1f1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="72" height="72" rx="16" fill="url(#sl-bg)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="40" r="7" fill="#134e4a" stroke="#5eead4" stroke-width="2"/>
+    <circle cx="50" cy="26" r="7" fill="#134e4a" stroke="#5eead4" stroke-width="2"/>
+    <circle cx="50" cy="48" r="7" fill="#134e4a" stroke="#99f6e4" stroke-width="2"/>
+    <path d="M29 36.5 42 30.5" stroke="#5eead4" stroke-width="2.2" marker-end="none"/>
+    <path d="M29 42 42 46" stroke="#5eead4" stroke-width="2.2"/>
+    <path d="M29.5 37.5 41 45" stroke="#2dd4bf" stroke-width="2" opacity="0.8"/>
+    <circle cx="50" cy="26" r="2.2" fill="#ccfbf1" stroke="none"/>
+    <circle cx="22" cy="40" r="2.2" fill="#ccfbf1" stroke="none"/>
+    <circle cx="50" cy="48" r="2.2" fill="#5eead4" stroke="none"/>
+  </g>
+</svg>

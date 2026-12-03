@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="LinkDoctor">
+  <defs>
+    <linearGradient id="ld-bg" x1="12" y1="8" x2="62" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3d4f7a"/>
+      <stop offset="55%" stop-color="#2a3558"/>
+      <stop offset="100%" stop-color="#1a2038"/>
+    </linearGradient>
+    <linearGradient id="ld-glow" x1="36" y1="18" x2="36" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7eb8ff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#7eb8ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="72" height="72" rx="16" fill="url(#ld-bg)"/>
+  <ellipse cx="36" cy="34" rx="22" ry="18" fill="url(#ld-glow)"/>
+  <g fill="none" stroke="#f0f4ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 38a8 8 0 1 1 5.66-13.66L34 28"/>
+    <path d="M46 34a8 8 0 1 1-5.66 13.66L38 44"/>
+    <path d="M34.5 29.5 40 35M37.5 40.5 43 46" stroke="#8ec5ff" stroke-width="2"/>
+    <circle cx="47" cy="25" r="3.2" fill="#4ade80" stroke="none"/>
+    <path d="M45.2 25.2 46.8 26.8 49.2 24.2" stroke="#14532d" stroke-width="1.6"/>
+  </g>
+</svg>

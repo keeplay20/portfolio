@@ -3,6 +3,9 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App";
 
+document.documentElement.classList.remove("no-js");
+document.documentElement.classList.add("js");
+
 const container = document.getElementById("root") as HTMLElement;
 const app = (
   <React.StrictMode>

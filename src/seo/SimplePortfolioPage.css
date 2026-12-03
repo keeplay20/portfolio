@@ -1,0 +1,36 @@
+.simple-portfolio {
+  padding: 2rem 1rem 4rem;
+  max-width: 720px;
+  line-height: 1.55;
+}
+
+.simple-portfolio__hero h1 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+.simple-portfolio__title {
+  color: var(--text-secondary, #8b9bb0);
+  margin: 0.35rem 0 0.75rem;
+}
+
+.simple-portfolio__actions a {
+  margin-right: 0.25rem;
+}
+
+.simple-portfolio h2 {
+  margin-top: 2rem;
+  font-size: 1.15rem;
+}
+
+.simple-portfolio__list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.simple-portfolio__list h3 {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}

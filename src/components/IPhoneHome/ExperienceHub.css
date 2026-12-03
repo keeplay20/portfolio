@@ -160,8 +160,8 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  padding: 3.35rem 0 0.35rem;
-  overflow-x: clip;
+  padding: 3.35rem 0.75rem 0.35rem;
+  overflow-x: visible;
   overflow-y: visible;
   cursor: grab;
   touch-action: pan-y;
@@ -224,8 +224,8 @@
 }
 
 .exp-hub__logo-tile--left {
-  left: calc(var(--exp-hub-logo-side) / -2);
-  top: -7.35rem;
+  left: 0;
+  top: -6.75rem;
   z-index: 1;
 }
 
@@ -239,8 +239,8 @@
 }
 
 .exp-hub__logo-tile--right {
-  right: calc(var(--exp-hub-logo-side) / -2);
-  top: -7.35rem;
+  right: 0;
+  top: -6.75rem;
   z-index: 1;
 }
 
@@ -249,7 +249,7 @@
   width: 100%;
   height: 100%;
   border: none;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 22%;
   box-shadow:
     0 0 0 0.5px rgba(0, 0, 0, 0.22),

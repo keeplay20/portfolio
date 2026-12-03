@@ -31,7 +31,8 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "node scripts/generate-og-preview.cjs && react-scripts build && node scripts/prerender.cjs",
+    "build": "node scripts/generate-static-seo.cjs && node scripts/generate-og-preview.cjs && react-scripts build && node scripts/prerender.cjs",
+    "generate:seo": "node scripts/generate-static-seo.cjs",
     "generate:og": "node scripts/generate-og-preview.cjs",
     "generate:awwwards": "node scripts/generate-awwwards-cover.cjs",
     "build:spa": "react-scripts build",

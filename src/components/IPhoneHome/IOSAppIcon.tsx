@@ -38,12 +38,16 @@ const IOSAppIcon: React.FC<Props> = ({ app, size = "md", badge }) => {
 
   const wordmark = app.iconWordmark?.trim();
 
+  const isSystemSettings = app.id === "settings";
+
   return (
     <span
       className={`ios-icon ios-icon--${size}${
         brandIcon ? " ios-icon--brand" : ""
       }${rasterIcon ? " ios-icon--brand-raster" : ""}${
-        wordmark && !app.iconImage ? " ios-icon--wordmark" : ""
+        isSystemSettings ? " ios-icon--system-settings" : ""
+      }${wordmark && !app.iconImage ? " ios-icon--wordmark" : ""}${
+        !app.iconImage && !wordmark ? " ios-icon--glyph" : ""
       }`}
       style={{ background: brandIcon ? "transparent" : bg }}
     >
@@ -379,6 +383,30 @@ function IconGraphic({ id, light }: { id: string; light?: boolean }) {
             strokeLinecap="round"
             fill="none"
           />
+        </svg>
+      );
+    case "experience":
+      return (
+        <svg viewBox="0 0 48 48" className="ios-icon__svg">
+          <rect
+            x="12"
+            y="18"
+            width="24"
+            height="18"
+            rx="3"
+            stroke={stroke}
+            strokeWidth="2.5"
+            fill={fill}
+            opacity="0.35"
+          />
+          <path
+            d="M18 18v-4a6 6 0 0 1 12 0v4"
+            stroke={stroke}
+            strokeWidth="2.5"
+            fill="none"
+            strokeLinecap="round"
+          />
+          <path d="M12 26h24" stroke={stroke} strokeWidth="2" opacity="0.45" />
         </svg>
       );
     case "aboutme":

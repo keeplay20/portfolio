@@ -1,15 +1,24 @@
 {
   "short_name": "Mandar Vyas",
-  "name": "Mandar Vyas — Mobile Engineer Portfolio",
+  "name": "Mandar Vyas | React Native Engineer",
+  "description": "Senior React Native engineer — Dream11, Superhealth, motion UI labs.",
   "icons": [
     {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2314110e'/><text x='50' y='68' font-size='48' text-anchor='middle' fill='%23f0ede8' font-family='system-ui,sans-serif'>mv</text></svg>",
+      "src": "/preview.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "theme_color": "#14110e",
-  "background_color": "#14110e"
+  "theme_color": "#0b0e14",
+  "background_color": "#0b0e14",
+  "lang": "en"
 }

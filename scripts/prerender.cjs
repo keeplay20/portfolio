@@ -12,8 +12,13 @@ const ROUTES = [
   "/",
   "/404",
   "/work",
+  "/simple",
+  "/work/deep-link-doctor",
   "/work/animate-spotlight-showcase",
   "/work/transition-trail-explorer",
+  "/projects/linkdoctor",
+  "/projects/motionspot",
+  "/projects/statelab"
 ];
 
 const MIME = {
@@ -144,6 +149,11 @@ async function main() {
         timeout: 120_000,
       });
       await page.waitForSelector("#root > *", { timeout: 60_000 });
+      await page
+        .waitForSelector("#crawlable-outline", { timeout: 60_000 })
+        .catch(() => {
+          console.warn(`[prerender] #crawlable-outline missing on ${route}`);
+        });
       await page.evaluate(
         () =>
           new Promise((resolve) => {

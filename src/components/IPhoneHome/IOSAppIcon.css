@@ -6,9 +6,8 @@
   border-radius: 22%;
   overflow: hidden;
   box-shadow:
-    0 0 0 0.5px rgba(0, 0, 0, 0.35),
-  0 4px 10px rgba(0, 0, 0, 0.28),
-  0 12px 28px rgba(0, 0, 0, 0.22);
+    0 0 0 0.5px rgba(0, 0, 0, 0.28),
+    0 3px 8px rgba(0, 0, 0, 0.22);
   transform: translateZ(0);
 }
 
@@ -35,23 +34,50 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.02);
+  transform: none;
 }
 
-/* Full-bleed brand marks (LinkedIn, employers, etc.) — no gloss wash */
+/* Brand marks (SVG/PNG in /app-icons/) — fit inside squircle */
 .ios-icon--brand .ios-icon__photo {
+  object-fit: cover;
+  transform: none;
+  filter: none;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: inherit;
+}
+
+.ios-icon--brand {
+  background: transparent !important;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.22),
+    0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+/* iOS Settings — keep Apple asset pixel-true (no zoom/crop) */
+.ios-icon--system-settings {
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.32),
+    0 3px 10px rgba(0, 0, 0, 0.24);
+}
+
+.ios-icon--system-settings .ios-icon__photo {
   object-fit: cover;
   transform: none;
   filter: none;
 }
 
-/* Raster app art often has outer matte — zoom to fill the squircle */
+.ios-icon--system-settings::after {
+  display: none;
+}
+
+/* Legacy raster icons — slight crop only if needed */
 .ios-icon--brand-raster .ios-icon__photo {
-  transform: scale(1.18);
+  transform: scale(1.04);
 }
 
 .ios-icon--brand-raster.ios-icon--dock .ios-icon__photo {
-  transform: scale(1.16);
+  transform: scale(1.03);
 }
 
 .ios-icon:has(.ios-icon__photo):not(.ios-icon--brand)::after {
@@ -60,12 +86,13 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.12) 0%,
-    transparent 40%,
-    rgba(0, 0, 0, 0.12) 100%
+    rgba(255, 255, 255, 0.06) 0%,
+    transparent 38%,
+    rgba(0, 0, 0, 0.08) 100%
   );
   pointer-events: none;
   border-radius: inherit;
+  opacity: 0.85;
 }
 
 .ios-icon__wordmark {
@@ -131,14 +158,17 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 22%;
+  padding: 16%;
 }
 
 .ios-icon__svg {
   width: 100%;
   height: 100%;
   display: block;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.ios-icon--glyph .ios-icon__svg {
+  filter: none;
 }
 
 .ios-icon__shine {
@@ -147,11 +177,18 @@
   inset: 0;
   background: linear-gradient(
     165deg,
-    rgba(255, 255, 255, 0.45) 0%,
-    rgba(255, 255, 255, 0.08) 28%,
-    transparent 45%
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.04) 26%,
+    transparent 42%
   );
   mix-blend-mode: soft-light;
+  opacity: 0.65;
+}
+
+.ios-icon--wordmark .ios-icon__shine,
+.ios-icon--glyph .ios-icon__shine,
+.ios-icon--brand .ios-icon__shine {
+  display: none;
 }
 
 .ios-icon__badge {

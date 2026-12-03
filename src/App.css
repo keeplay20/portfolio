@@ -1,7 +1,7 @@
 .App {
   min-height: 100vh;
   min-height: 100dvh;
-  background: var(--primary-bg);
+  background: var(--primary-bg, #0b0e14);
   overflow-x: clip;
 }
 
@@ -10,17 +10,20 @@ main {
   position: relative;
 }
 
-/* Background Elements */
 .App::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: var(--app-ambient);
-  pointer-events: none;
-  z-index: -1;
+  content: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Responsive spacing adjustments */

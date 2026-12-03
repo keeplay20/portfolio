@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="MotionSpot">
+  <defs>
+    <linearGradient id="ms-bg" x1="36" y1="0" x2="36" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2a2624"/>
+      <stop offset="100%" stop-color="#121110"/>
+    </linearGradient>
+    <linearGradient id="ms-beam" x1="36" y1="10" x2="36" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fcd34d" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="72" height="72" rx="16" fill="url(#ms-bg)"/>
+  <path d="M22 20 36 8 50 20 58 56 14 56Z" fill="url(#ms-beam)" opacity="0.55"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="36" cy="22" r="5.5" fill="#fde68a" stroke="#fef3c7" stroke-width="1.2"/>
+    <path d="M36 27.5v24" stroke="#fef3c7" stroke-width="2.2" opacity="0.35"/>
+    <path d="M27 52h18" stroke="#a8a29e" stroke-width="2" opacity="0.5"/>
+    <ellipse cx="36" cy="46" rx="14" ry="5" stroke="#fbbf24" stroke-width="1.8" opacity="0.65"/>
+  </g>
+</svg>
