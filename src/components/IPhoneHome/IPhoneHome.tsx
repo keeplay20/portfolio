@@ -322,28 +322,21 @@ const IPhoneHomeShell: React.FC = () => {
                             />
                           </div>
                         ) : null}
-                        <div className="iphone-home-screen">
-                          {phoneHomeSections.map((section) => (
-                            <section
-                              key={section.id}
-                              className="iphone-home-section"
-                              aria-label={section.title}
-                            >
-                              <h2 className="iphone-home-section__title">
-                                {section.title}
-                              </h2>
-                              <div className="iphone-grid iphone-grid--apps iphone-grid--home">
-                                {section.apps.map((app) => (
-                                  <AppIcon
-                                    key={app.id}
-                                    app={app}
-                                    showLabel
-                                    onSelect={launchAppInPhone}
-                                  />
-                                ))}
-                              </div>
-                            </section>
-                          ))}
+                        <div
+                          className="iphone-home-launcher"
+                          role="group"
+                          aria-label="Apps"
+                        >
+                          {phoneHomeSections.flatMap((section) =>
+                            section.apps.map((app) => (
+                              <AppIcon
+                                key={app.id}
+                                app={app}
+                                showLabel
+                                onSelect={launchAppInPhone}
+                              />
+                            ))
+                          )}
                         </div>
                       </>
                     ) : null}

@@ -1421,6 +1421,20 @@
   padding-bottom: 0.35rem;
 }
 
+.iphone-home-launcher {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 0.65rem;
+  row-gap: 0.5rem;
+  align-items: start;
+  margin-top: 1.15rem;
+  padding-bottom: 0.35rem;
+}
+
+.iphone-home-launcher .iphone-app {
+  margin-top: 0.45rem;
+}
+
 .iphone-home-section__title {
   margin: 0;
   padding: 0.15rem 0.35rem 0;
