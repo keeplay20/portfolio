@@ -118,6 +118,10 @@
   background: #0f0e0d;
 }
 
+.iphone-inapp--safari {
+  background: #f2f2f7;
+}
+
 .iphone-inapp__chrome {
   background: rgba(15, 14, 13, 0.95);
   border-bottom-color: rgba(240, 237, 232, 0.1);

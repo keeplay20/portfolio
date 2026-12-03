@@ -12,13 +12,18 @@ import {
 import "./AboutMeApp.css";
 
 type AboutMeAppProps = {
-  onClose: () => void;
+  onClose?: () => void;
+  variant?: "default" | "safari";
 };
 
 /** Scroll distance (px) after which the nav bar turns solid and shows its title. */
 const COLLAPSE_AT = 220;
 
-const AboutMeApp: React.FC<AboutMeAppProps> = ({ onClose }) => {
+const AboutMeApp: React.FC<AboutMeAppProps> = ({
+  onClose,
+  variant = "default",
+}) => {
+  const inSafari = variant === "safari";
   const rootRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<number | null>(null);
   const [portraitFailed, setPortraitFailed] = useState(false);
@@ -43,30 +48,34 @@ const AboutMeApp: React.FC<AboutMeAppProps> = ({ onClose }) => {
   return (
     <div
       ref={rootRef}
-      className={`about-me${collapsed ? " about-me--collapsed" : ""}`}
+      className={`about-me${collapsed ? " about-me--collapsed" : ""}${
+        inSafari ? " about-me--safari" : ""
+      }`}
     >
-      <header className="about-me__chrome">
-        <button type="button" className="about-me__back" onClick={onClose}>
-          <svg
-            className="about-me__back-icon"
-            width="9"
-            height="15"
-            viewBox="0 0 9 15"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M7.5 1.5 1.5 7.5l6 6"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          Back
-        </button>
-        <h1 className="about-me__title">About me</h1>
-      </header>
+      {!inSafari ? (
+        <header className="about-me__chrome">
+          <button type="button" className="about-me__back" onClick={onClose}>
+            <svg
+              className="about-me__back-icon"
+              width="9"
+              height="15"
+              viewBox="0 0 9 15"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M7.5 1.5 1.5 7.5l6 6"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            Back
+          </button>
+          <h1 className="about-me__title">About me</h1>
+        </header>
+      ) : null}
 
       <div className="about-me__scroll" onScroll={handleScroll}>
         <section className="about-me__hero" aria-label="Profile">
@@ -115,7 +124,6 @@ const AboutMeApp: React.FC<AboutMeAppProps> = ({ onClose }) => {
 
         <div className="about-me__body">
           <section className="about-me__group" aria-labelledby="about-bio-heading">
-            
             <div className="about-me__panel about-me__panel--bio">
               <p className="about-me__bio">{aboutMeShortBio}</p>
             </div>

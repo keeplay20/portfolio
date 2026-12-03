@@ -1,13 +1,14 @@
 import React from "react";
 import { Experience } from "../../types";
 import { PhoneApp } from "../../data/iphoneHome";
+import { personalInfo } from "../../data/portfolio";
 import ExperienceDeepDive from "./ExperienceDeepDive";
 import ExperienceHub from "./ExperienceHub";
 import OpenSourceHub from "./OpenSourceHub";
 import AboutMeApp from "./AboutMeApp";
 import SettingsApp from "./SettingsApp";
 import ComingSoonApp from "./ComingSoonApp";
-import PhoneInAppIframe from "./PhoneInAppIframe";
+import PhoneSafariBrowser from "./PhoneSafariBrowser";
 
 export type PhoneInAppLaunch =
   | { mode: "iframe"; src: string }
@@ -35,17 +36,45 @@ const PhoneInApp: React.FC<PhoneInAppProps> = ({ app, launch, onBack }) => {
   }
 
   if (launch.mode === "open-source-hub") {
+    const ossHost =
+      typeof window !== "undefined"
+        ? `${window.location.hostname.replace(/^www\./, "")}/opensource`
+        : "opensource";
+
     return (
-      <div className="iphone-inapp iphone-inapp--experience-hub">
-        <OpenSourceHub onClose={onBack} />
+      <div className="iphone-inapp iphone-inapp--safari iphone-inapp--about-me">
+        <PhoneSafariBrowser
+          title={app.name}
+          address={ossHost}
+          shareUrl={personalInfo.github}
+          onClose={onBack}
+        >
+          <OpenSourceHub variant="safari" />
+        </PhoneSafariBrowser>
       </div>
     );
   }
 
   if (launch.mode === "about-me-hub") {
+    const aboutHost =
+      typeof window !== "undefined"
+        ? `${window.location.hostname.replace(/^www\./, "")}/about`
+        : "about";
+    const aboutShare =
+      typeof window !== "undefined"
+        ? `${window.location.origin}/simple`
+        : "/simple";
+
     return (
-      <div className="iphone-inapp iphone-inapp--about-me">
-        <AboutMeApp onClose={onBack} />
+      <div className="iphone-inapp iphone-inapp--safari iphone-inapp--about-me">
+        <PhoneSafariBrowser
+          title={app.name}
+          address={aboutHost}
+          shareUrl={aboutShare}
+          onClose={onBack}
+        >
+          <AboutMeApp variant="safari" />
+        </PhoneSafariBrowser>
       </div>
     );
   }
@@ -66,6 +95,18 @@ const PhoneInApp: React.FC<PhoneInAppProps> = ({ app, launch, onBack }) => {
     );
   }
 
+  if (launch.mode === "iframe") {
+    return (
+      <div className="iphone-inapp iphone-inapp--safari">
+        <PhoneSafariBrowser
+          title={app.name}
+          src={launch.src}
+          onClose={onBack}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="iphone-inapp">
       <header className="iphone-inapp__chrome">
@@ -76,10 +117,6 @@ const PhoneInApp: React.FC<PhoneInAppProps> = ({ app, launch, onBack }) => {
       </header>
 
       <div className="iphone-inapp__content">
-        {launch.mode === "iframe" ? (
-          <PhoneInAppIframe title={app.name} src={launch.src} />
-        ) : null}
-
         {launch.mode === "experience" ? (
           launch.experience.deepDive ? (
             <ExperienceDeepDive experience={launch.experience} />
